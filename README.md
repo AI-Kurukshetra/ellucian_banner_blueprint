@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NextGen Campus Hub
 
-## Getting Started
+Modern Student Information & Campus Management Platform MVP built with:
+- Next.js App Router (JavaScript)
+- Tailwind CSS + shadcn UI
+- Supabase Auth + Postgres + RLS
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
+cp .env.local.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set these variables in `.env.local`:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database
 
-## Learn More
+SQL migrations are in `supabase/migrations`:
+- `20260314133000_initial_schema.sql` (tables + RLS)
+- `20260314133500_seed_data.sql` (seed dataset)
 
-To learn more about Next.js, take a look at the following resources:
+Apply these to your Supabase project in order.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build Validation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+Both commands pass in this workspace.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## App Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/login`, `/signup`
+- `/student/dashboard`, `/student/courses`, `/student/grades`, `/student/finance`
+- `/faculty/dashboard`, `/faculty/grades`, `/faculty/attendance`
+- `/admin/dashboard`, `/admin/courses`, `/admin/students`
+
+## Notes
+
+- Middleware enforces role-based route access when Supabase env variables are configured.
+- Forms use React Hook Form + shared Zod schemas with server-action validation.

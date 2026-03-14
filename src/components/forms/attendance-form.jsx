@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { FormError } from '@/components/ui/form-error'
 import { submitAttendance } from '@/lib/actions/grades'
 import { attendanceSchema } from '@/lib/validations/grade'
@@ -37,24 +38,26 @@ export function AttendanceForm({ sections, students }) {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" noValidate>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-panel" noValidate>
       <h3 className="font-semibold text-slate-900">Mark Attendance</h3>
 
       <div>
         <label htmlFor="attendance-section" className="text-sm font-medium text-slate-700">
           Section
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="sectionId"
           id="attendance-section"
-          {...form.register('sectionId')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {(sections || []).map((section) => (
-            <option key={section.id} value={section.id}>
-              {section.course_code} · {section.section_code}
-            </option>
-          ))}
-        </select>
+          options={(sections || []).map((section) => ({
+            value: section.id,
+            label: `${section.course_code} · ${section.section_code}`,
+            keywords: `${section.course_code} ${section.section_code}`,
+          }))}
+          placeholder={sections?.length ? 'Select section' : 'No sections found'}
+          searchPlaceholder="Search section or course code"
+          disabled={!sections?.length}
+        />
         <FormError message={form.formState.errors.sectionId?.message} />
       </div>
 
@@ -62,17 +65,19 @@ export function AttendanceForm({ sections, students }) {
         <label htmlFor="attendance-student" className="text-sm font-medium text-slate-700">
           Student
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="studentId"
           id="attendance-student"
-          {...form.register('studentId')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {(students || []).map((student) => (
-            <option key={student.id} value={student.id}>
-              {student.first_name} {student.last_name}
-            </option>
-          ))}
-        </select>
+          options={(students || []).map((student) => ({
+            value: student.id,
+            label: `${student.first_name} ${student.last_name}`.trim(),
+            keywords: `${student.first_name} ${student.last_name} ${student.email || ''}`,
+          }))}
+          placeholder={students?.length ? 'Select student' : 'No students found'}
+          searchPlaceholder="Search student name or email"
+          disabled={!students?.length}
+        />
         <FormError message={form.formState.errors.studentId?.message} />
       </div>
 
@@ -84,7 +89,7 @@ export function AttendanceForm({ sections, students }) {
           id="sessionDate"
           type="date"
           {...form.register('sessionDate')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 px-3 text-sm"
+          className="field-input"
         />
         <FormError message={form.formState.errors.sessionDate?.message} />
       </div>
@@ -93,12 +98,18 @@ export function AttendanceForm({ sections, students }) {
         <label htmlFor="status" className="text-sm font-medium text-slate-700">
           Status
         </label>
-        <select id="status" {...form.register('status')} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
-          <option value="present">Present</option>
-          <option value="late">Late</option>
-          <option value="excused">Excused</option>
-          <option value="absent">Absent</option>
-        </select>
+        <ControlledSearchableSelect
+          control={form.control}
+          name="status"
+          id="status"
+          options={[
+            { value: 'present', label: 'Present' },
+            { value: 'late', label: 'Late' },
+            { value: 'excused', label: 'Excused' },
+            { value: 'absent', label: 'Absent' },
+          ]}
+          searchPlaceholder="Search attendance status"
+        />
         <FormError message={form.formState.errors.status?.message} />
       </div>
 

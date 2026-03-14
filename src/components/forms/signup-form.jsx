@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { Input } from '@/components/ui/input'
 import { FormError } from '@/components/ui/form-error'
 import { signupWithEmail } from '@/lib/actions/auth'
@@ -24,7 +25,6 @@ export function SignupForm() {
       confirmPassword: '',
     },
   })
-
   async function onSubmit(values) {
     const result = await signupWithEmail(values)
 
@@ -66,15 +66,17 @@ export function SignupForm() {
         <label htmlFor="role" className="text-sm font-medium text-slate-700">
           Role
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="role"
           id="role"
-          {...form.register('role')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          <option value="student">Student</option>
-          <option value="faculty">Faculty</option>
-          <option value="admin">Admin</option>
-        </select>
+          options={[
+            { value: 'student', label: 'Student' },
+            { value: 'faculty', label: 'Faculty' },
+            { value: 'admin', label: 'Admin' },
+          ]}
+          searchPlaceholder="Search role"
+        />
         <FormError message={form.formState.errors.role?.message} />
       </div>
 

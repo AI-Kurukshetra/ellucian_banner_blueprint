@@ -22,15 +22,46 @@ export function getStatusTone(status) {
   if (!status) return 'bg-slate-100 text-slate-700 border-slate-200'
 
   const normalized = status.toLowerCase()
-  if (normalized === 'enrolled' || normalized === 'paid' || normalized === 'present' || normalized === 'on-track') {
+  if (
+    normalized === 'enrolled' ||
+    normalized === 'paid' ||
+    normalized === 'present' ||
+    normalized === 'on-track' ||
+    normalized === 'approved' ||
+    normalized === 'disbursed' ||
+    normalized === 'completed' ||
+    normalized === 'applied' ||
+    normalized === 'conflict-resolution'
+  ) {
     return 'bg-emerald-100 text-emerald-800 border-emerald-200'
   }
 
-  if (normalized === 'waitlisted' || normalized === 'late' || normalized === 'pending') {
+  if (
+    normalized === 'waitlisted' ||
+    normalized === 'late' ||
+    normalized === 'pending' ||
+    normalized === 'registration' ||
+    normalized === 'academic' ||
+    normalized === 'financial' ||
+    normalized === 'all' ||
+    normalized === 'students' ||
+    normalized === 'faculty' ||
+    normalized === 'staff' ||
+    normalized === 'capacity-expansion' ||
+    normalized === 'utilization-improvement'
+  ) {
     return 'bg-amber-100 text-amber-800 border-amber-200'
   }
 
-  if (normalized === 'dropped' || normalized === 'at-risk' || normalized === 'critical' || normalized === 'absent' || normalized === 'overdue') {
+  if (
+    normalized === 'dropped' ||
+    normalized === 'at-risk' ||
+    normalized === 'critical' ||
+    normalized === 'absent' ||
+    normalized === 'overdue' ||
+    normalized === 'denied' ||
+    normalized === 'cancelled'
+  ) {
     return 'bg-rose-100 text-rose-800 border-rose-200'
   }
 

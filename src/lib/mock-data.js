@@ -58,12 +58,19 @@ export const mockStudents = [
   { id: 'stu-020', first_name: 'Ella', last_name: 'Ramirez', email: 'ella.ramirez@student.nextgen.edu', program: 'BBA', gpa: 2.0, risk_level: 'at-risk', attendance_rate: 74 },
 ]
 
+export const mockRooms = [
+  { id: 'room-innovation-201', name: 'Innovation Hall Room 201', room_number: '201', capacity: 90 },
+  { id: 'room-innovation-320', name: 'Innovation Hall Lab 320', room_number: '320', capacity: 45 },
+  { id: 'room-commerce-110', name: 'Commerce Center 110', room_number: '110', capacity: 50 },
+  { id: 'room-engineering-410', name: 'Engineering Block 410', room_number: '410', capacity: 35 },
+]
+
 export const mockSections = [
-  { id: 'sec-101', section_code: 'A1', course_code: 'CSE 201', course_title: 'Data Structures', term_name: 'Spring 2026', schedule: 'Mon/Wed 10:00 AM', mode: 'In-Person', seats_available: 6 },
-  { id: 'sec-102', section_code: 'A2', course_code: 'CSE 220', course_title: 'Database Systems', term_name: 'Spring 2026', schedule: 'Tue/Thu 11:30 AM', mode: 'In-Person', seats_available: 4 },
-  { id: 'sec-103', section_code: 'B1', course_code: 'BUS 220', course_title: 'Financial Accounting', term_name: 'Spring 2026', schedule: 'Mon/Wed 2:00 PM', mode: 'Hybrid', seats_available: 9 },
-  { id: 'sec-104', section_code: 'C1', course_code: 'ENG 250', course_title: 'Circuit Analysis', term_name: 'Spring 2026', schedule: 'Tue/Thu 9:00 AM', mode: 'In-Person', seats_available: 3 },
-  { id: 'sec-105', section_code: 'D1', course_code: 'CSE 340', course_title: 'AI for Campus Operations', term_name: 'Spring 2026', schedule: 'Fri 1:00 PM', mode: 'Online', seats_available: 11 },
+  { id: 'sec-101', section_code: 'A1', course_code: 'CSE 201', course_title: 'Data Structures', term_name: 'Spring 2026', schedule: 'Mon/Wed 10:00 AM', mode: 'In-Person', room_id: 'room-innovation-201', seats_available: 6 },
+  { id: 'sec-102', section_code: 'A2', course_code: 'CSE 220', course_title: 'Database Systems', term_name: 'Spring 2026', schedule: 'Tue/Thu 11:30 AM', mode: 'In-Person', room_id: 'room-innovation-201', seats_available: 4 },
+  { id: 'sec-103', section_code: 'B1', course_code: 'BUS 220', course_title: 'Financial Accounting', term_name: 'Spring 2026', schedule: 'Mon/Wed 2:00 PM', mode: 'Hybrid', room_id: 'room-commerce-110', seats_available: 9 },
+  { id: 'sec-104', section_code: 'C1', course_code: 'ENG 250', course_title: 'Circuit Analysis', term_name: 'Spring 2026', schedule: 'Tue/Thu 9:00 AM', mode: 'In-Person', room_id: 'room-engineering-410', seats_available: 3 },
+  { id: 'sec-105', section_code: 'D1', course_code: 'CSE 340', course_title: 'AI for Campus Operations', term_name: 'Spring 2026', schedule: 'Fri 1:00 PM', mode: 'Online', room_id: 'room-innovation-320', seats_available: 11 },
 ]
 
 export const mockEnrollments = [
@@ -88,6 +95,27 @@ export const mockAttendance = [
   { id: 'att-004', section_id: 'sec-102', student_id: 'stu-002', student_name: 'Mia Johnson', session_date: '2026-03-01', status: 'present' },
 ]
 
+export const mockCommunications = [
+  {
+    id: 'com-001',
+    recipient_student_id: 'stu-003',
+    sender_faculty_id: 'fac-003',
+    channel: 'email',
+    subject: 'Academic Support Follow-up',
+    message: 'Please schedule a mentoring session this week.',
+    sent_at: '2026-03-01T09:20:00Z',
+  },
+  {
+    id: 'com-002',
+    recipient_student_id: 'stu-005',
+    sender_faculty_id: 'fac-002',
+    channel: 'sms',
+    subject: 'Attendance Reminder',
+    message: 'Your attendance is below threshold.',
+    sent_at: '2026-03-02T12:10:00Z',
+  },
+]
+
 export const mockPayments = [
   { id: 'pay-001', student_id: 'stu-001', description: 'Spring Tuition Installment 2', amount: 1450, status: 'pending', due_date: '2026-03-20', method: 'card', reference: 'TXN-3021' },
   { id: 'pay-002', student_id: 'stu-001', description: 'Lab Resource Fee', amount: 320, status: 'overdue', due_date: '2026-03-05', method: 'bank_transfer', reference: 'TXN-2982' },
@@ -105,6 +133,151 @@ export const mockFinancialAid = [
   { id: 'aid-008', student_id: 'stu-012', aid_type: 'STEM Fellowship', amount: 3200, status: 'approved' },
   { id: 'aid-009', student_id: 'stu-018', aid_type: 'Research Assistantship', amount: 1800, status: 'approved' },
   { id: 'aid-010', student_id: 'stu-020', aid_type: 'Need-based Grant', amount: 2100, status: 'pending' },
+]
+
+export const mockDocuments = [
+  {
+    id: 'doc-001',
+    student_id: 'stu-001',
+    document_type: 'Official Transcript Request',
+    file_url: 'https://example.com/docs/transcript-aarav.pdf',
+    status: 'approved',
+    uploaded_at: '2026-02-02T11:20:00Z',
+  },
+  {
+    id: 'doc-002',
+    student_id: 'stu-001',
+    document_type: 'Financial Aid Verification',
+    file_url: 'https://example.com/docs/aid-aarav.pdf',
+    status: 'pending',
+    uploaded_at: '2026-03-04T08:00:00Z',
+  },
+]
+
+export const mockTranscripts = [
+  { id: 'trn-001', student_id: 'stu-001', term_name: 'Spring 2026', gpa_earned: 3.7, credits_earned: 15, honors: "Dean's List" },
+  { id: 'trn-002', student_id: 'stu-003', term_name: 'Spring 2026', gpa_earned: 1.8, credits_earned: 12, honors: null },
+  { id: 'trn-003', student_id: 'stu-005', term_name: 'Spring 2026', gpa_earned: 1.9, credits_earned: 12, honors: null },
+]
+
+export const mockRequirements = [
+  {
+    id: 'req-001',
+    program: 'BSc Computer Science',
+    course_code: 'CSE 201',
+    course_title: 'Data Structures',
+    min_grade: 'C',
+  },
+  {
+    id: 'req-002',
+    program: 'BSc Computer Science',
+    course_code: 'CSE 220',
+    course_title: 'Database Systems',
+    min_grade: 'C',
+  },
+  {
+    id: 'req-003',
+    program: 'BSc Computer Science',
+    course_code: 'CSE 301',
+    course_title: 'Operating Systems',
+    min_grade: 'C',
+  },
+  {
+    id: 'req-004',
+    program: 'BBA',
+    course_code: 'BUS 220',
+    course_title: 'Financial Accounting',
+    min_grade: 'C',
+  },
+  {
+    id: 'req-005',
+    program: 'BBA',
+    course_code: 'BUS 301',
+    course_title: 'Corporate Finance',
+    min_grade: 'C',
+  },
+  {
+    id: 'req-006',
+    program: 'BEng Mechanical',
+    course_code: 'ENG 250',
+    course_title: 'Circuit Analysis',
+    min_grade: 'C',
+  },
+]
+
+export const mockCalendarEvents = [
+  {
+    id: 'cal-001',
+    title: 'Add/Drop Deadline',
+    event_type: 'registration',
+    starts_on: '2026-01-30',
+    ends_on: '2026-01-30',
+    audience: 'all',
+    description: 'Last day to update Spring schedules without late penalties.',
+    term_name: 'Spring 2026',
+  },
+  {
+    id: 'cal-002',
+    title: 'Financial Aid Disbursement',
+    event_type: 'financial',
+    starts_on: '2026-02-05',
+    ends_on: '2026-02-06',
+    audience: 'students',
+    description: 'Approved aid packages are posted to student ledgers.',
+    term_name: 'Spring 2026',
+  },
+  {
+    id: 'cal-003',
+    title: 'Midterm Exam Window',
+    event_type: 'academic',
+    starts_on: '2026-03-16',
+    ends_on: '2026-03-21',
+    audience: 'students',
+    description: 'Faculty run midterm assessments.',
+    term_name: 'Spring 2026',
+  },
+]
+
+export const mockTransferCredits = [
+  {
+    id: 'tc-001',
+    student_id: 'stu-001',
+    source_institution: 'Westlake Community College',
+    source_course_code: 'CS-201',
+    source_course_title: 'Discrete Mathematics',
+    credits_attempted: 3,
+    credits_accepted: null,
+    mapped_course_code: null,
+    status: 'pending',
+    evaluator_notes: 'Awaiting transcript verification.',
+    evaluated_at: null,
+  },
+  {
+    id: 'tc-002',
+    student_id: 'stu-003',
+    source_institution: 'Riverbend Technical Institute',
+    source_course_code: 'EE-140',
+    source_course_title: 'Intro to Circuits',
+    credits_attempted: 4,
+    credits_accepted: 3,
+    mapped_course_code: 'ENG 250',
+    status: 'approved',
+    evaluator_notes: '1 lab credit not transferable.',
+    evaluated_at: '2026-03-01T10:20:00Z',
+  },
+  {
+    id: 'tc-003',
+    student_id: 'stu-005',
+    source_institution: 'Lakeshore University',
+    source_course_code: 'BUS-102',
+    source_course_title: 'Business Communication',
+    credits_attempted: 3,
+    credits_accepted: 0,
+    mapped_course_code: null,
+    status: 'denied',
+    evaluator_notes: 'Syllabus mismatch with equivalent requirement.',
+    evaluated_at: '2026-03-06T09:00:00Z',
+  },
 ]
 
 export const adminEnrollmentTrend = [

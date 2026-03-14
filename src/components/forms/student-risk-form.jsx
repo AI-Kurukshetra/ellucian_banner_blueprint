@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { FormError } from '@/components/ui/form-error'
 import { updateStudentRisk } from '@/lib/actions/admin'
 import { studentRiskSchema } from '@/lib/validations/admin'
@@ -37,24 +38,26 @@ export function StudentRiskForm({ students }) {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" noValidate>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-panel" noValidate>
       <h3 className="font-semibold text-slate-900">Intervention Update</h3>
 
       <div>
         <label htmlFor="student-risk" className="text-sm font-medium text-slate-700">
           Student
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="studentId"
           id="student-risk"
-          {...form.register('studentId')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {(students || []).map((student) => (
-            <option key={student.id} value={student.id}>
-              {student.first_name} {student.last_name}
-            </option>
-          ))}
-        </select>
+          options={(students || []).map((student) => ({
+            value: student.id,
+            label: `${student.first_name} ${student.last_name}`.trim(),
+            keywords: `${student.first_name} ${student.last_name} ${student.email || ''}`,
+          }))}
+          placeholder={students?.length ? 'Select student' : 'No students found'}
+          searchPlaceholder="Search student name or email"
+          disabled={!students?.length}
+        />
         <FormError message={form.formState.errors.studentId?.message} />
       </div>
 
@@ -62,11 +65,17 @@ export function StudentRiskForm({ students }) {
         <label htmlFor="riskLevel" className="text-sm font-medium text-slate-700">
           Risk level
         </label>
-        <select id="riskLevel" {...form.register('riskLevel')} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
-          <option value="on-track">On track</option>
-          <option value="at-risk">At risk</option>
-          <option value="critical">Critical</option>
-        </select>
+        <ControlledSearchableSelect
+          control={form.control}
+          name="riskLevel"
+          id="riskLevel"
+          options={[
+            { value: 'on-track', label: 'On track' },
+            { value: 'at-risk', label: 'At risk' },
+            { value: 'critical', label: 'Critical' },
+          ]}
+          searchPlaceholder="Search risk level"
+        />
         <FormError message={form.formState.errors.riskLevel?.message} />
       </div>
 
@@ -78,7 +87,7 @@ export function StudentRiskForm({ students }) {
           id="note"
           rows={3}
           {...form.register('note')}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="field-textarea"
           placeholder="Meeting planned with student success office"
         />
         <FormError message={form.formState.errors.note?.message} />

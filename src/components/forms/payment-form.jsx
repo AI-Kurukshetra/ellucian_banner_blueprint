@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { Input } from '@/components/ui/input'
 import { FormError } from '@/components/ui/form-error'
 import { recordPayment } from '@/lib/actions/enrollments'
@@ -38,7 +39,7 @@ export function PaymentForm() {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" noValidate>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-panel" noValidate>
       <h3 className="font-semibold text-slate-900">Quick Payment</h3>
 
       <div>
@@ -53,15 +54,17 @@ export function PaymentForm() {
         <label htmlFor="method" className="text-sm font-medium text-slate-700">
           Method
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="method"
           id="method"
-          {...form.register('method')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          <option value="card">Card</option>
-          <option value="bank_transfer">Bank Transfer</option>
-          <option value="cash">Cash</option>
-        </select>
+          options={[
+            { value: 'card', label: 'Card' },
+            { value: 'bank_transfer', label: 'Bank Transfer' },
+            { value: 'cash', label: 'Cash' },
+          ]}
+          searchPlaceholder="Search payment method"
+        />
         <FormError message={form.formState.errors.method?.message} />
       </div>
 

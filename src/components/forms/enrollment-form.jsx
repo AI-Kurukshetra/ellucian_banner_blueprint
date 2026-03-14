@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { FormError } from '@/components/ui/form-error'
 import { createEnrollment } from '@/lib/actions/enrollments'
 import { enrollmentSchema } from '@/lib/validations/enrollment'
@@ -37,24 +38,26 @@ export function EnrollmentForm({ sections }) {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" noValidate>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-panel" noValidate>
       <h3 className="font-semibold text-slate-900">Register Course Section</h3>
 
       <div>
         <label htmlFor="sectionId" className="text-sm font-medium text-slate-700">
           Section
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="sectionId"
           id="sectionId"
-          {...form.register('sectionId')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {(sections || []).map((section) => (
-            <option key={section.id} value={section.id}>
-              {section.course_code} · {section.course_title} ({section.section_code})
-            </option>
-          ))}
-        </select>
+          options={(sections || []).map((section) => ({
+            value: section.id,
+            label: `${section.course_code} · ${section.course_title} (${section.section_code})`,
+            keywords: `${section.course_code} ${section.section_code} ${section.course_title}`,
+          }))}
+          placeholder={sections?.length ? 'Select a section' : 'No sections available'}
+          searchPlaceholder="Search course code, title, or section"
+          disabled={!sections?.length}
+        />
         <FormError message={form.formState.errors.sectionId?.message} />
       </div>
 
@@ -62,10 +65,16 @@ export function EnrollmentForm({ sections }) {
         <label htmlFor="status" className="text-sm font-medium text-slate-700">
           Status
         </label>
-        <select id="status" {...form.register('status')} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
-          <option value="enrolled">Enroll</option>
-          <option value="waitlisted">Waitlist</option>
-        </select>
+        <ControlledSearchableSelect
+          control={form.control}
+          name="status"
+          id="status"
+          options={[
+            { value: 'enrolled', label: 'Enroll' },
+            { value: 'waitlisted', label: 'Waitlist' },
+          ]}
+          searchPlaceholder="Search status"
+        />
         <FormError message={form.formState.errors.status?.message} />
       </div>
 
@@ -77,7 +86,7 @@ export function EnrollmentForm({ sections }) {
           id="notes"
           rows={3}
           {...form.register('notes')}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="field-textarea"
           placeholder="Any scheduling constraints..."
         />
         <FormError message={form.formState.errors.notes?.message} />

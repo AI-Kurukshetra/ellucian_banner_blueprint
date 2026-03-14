@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { attendanceSchema, gradeEntrySchema } from '@/lib/validations/grade'
+import { logAuditEvent } from '@/lib/actions/audit'
 
 const gradePointMap = {
   A: 4,
@@ -47,21 +48,37 @@ export async function submitGrade(payload) {
     return actionError('Unauthorized')
   }
 
-  const { error } = await supabase.from('grades').insert({
-    section_id: parsed.data.sectionId,
-    student_id: parsed.data.studentId,
-    letter_grade: parsed.data.letterGrade,
-    grade_points: gradePointMap[parsed.data.letterGrade],
-    feedback: parsed.data.feedback || null,
-    graded_at: new Date().toISOString(),
-    course_code: parsed.data.sectionId,
-    course_title: 'Faculty Grade Submission',
-    user_id: user.id,
-  })
+  const { data: insertedGrade, error } = await supabase
+    .from('grades')
+    .insert({
+      section_id: parsed.data.sectionId,
+      student_id: parsed.data.studentId,
+      letter_grade: parsed.data.letterGrade,
+      grade_points: gradePointMap[parsed.data.letterGrade],
+      feedback: parsed.data.feedback || null,
+      graded_at: new Date().toISOString(),
+      course_code: parsed.data.sectionId,
+      course_title: 'Faculty Grade Submission',
+      user_id: user.id,
+    })
+    .select('id')
+    .single()
 
   if (error) {
     return actionError(error.message)
   }
+
+  await logAuditEvent({
+    entityName: 'grades',
+    entityId: insertedGrade?.id || null,
+    action: 'submit_grade',
+    payload: {
+      section_id: parsed.data.sectionId,
+      student_id: parsed.data.studentId,
+      letter_grade: parsed.data.letterGrade,
+    },
+    userId: user.id,
+  })
 
   revalidatePath('/faculty/grades')
   revalidatePath('/student/grades')
@@ -97,18 +114,35 @@ export async function submitAttendance(payload) {
 
   const studentName = student ? `${student.first_name || ''} ${student.last_name || ''}`.trim() : 'Student'
 
-  const { error } = await supabase.from('attendance_records').insert({
-    section_id: parsed.data.sectionId,
-    student_id: parsed.data.studentId,
-    student_name: studentName,
-    session_date: parsed.data.sessionDate,
-    status: parsed.data.status,
-    user_id: user.id,
-  })
+  const { data: insertedAttendance, error } = await supabase
+    .from('attendance_records')
+    .insert({
+      section_id: parsed.data.sectionId,
+      student_id: parsed.data.studentId,
+      student_name: studentName,
+      session_date: parsed.data.sessionDate,
+      status: parsed.data.status,
+      user_id: user.id,
+    })
+    .select('id')
+    .single()
 
   if (error) {
     return actionError(error.message)
   }
+
+  await logAuditEvent({
+    entityName: 'attendance_records',
+    entityId: insertedAttendance?.id || null,
+    action: 'submit_attendance',
+    payload: {
+      section_id: parsed.data.sectionId,
+      student_id: parsed.data.studentId,
+      status: parsed.data.status,
+      session_date: parsed.data.sessionDate,
+    },
+    userId: user.id,
+  })
 
   revalidatePath('/faculty/attendance')
   return { success: true }

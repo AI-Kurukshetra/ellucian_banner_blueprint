@@ -25,6 +25,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 SQL migrations are in `supabase/migrations`:
 - `20260314133000_initial_schema.sql` (tables + RLS)
 - `20260314133500_seed_data.sql` (seed dataset)
+- `20260314212000_realistic_module_seed_refresh.sql` (realistic cross-module operational dataset)
+- `20260314214500_realistic_data_compact_seed.sql` (compact idempotent realistic seed refresh)
 
 Apply these to your Supabase project in order.
 
@@ -40,9 +42,10 @@ Both commands pass in this workspace.
 ## App Routes
 
 - `/login`, `/signup`
-- `/student/dashboard`, `/student/courses`, `/student/grades`, `/student/finance`
+- `/student/dashboard`, `/student/courses`, `/student/grades`, `/student/finance`, `/student/documents`, `/student/planning`, `/student/calendar`
 - `/faculty/dashboard`, `/faculty/grades`, `/faculty/attendance`
-- `/admin/dashboard`, `/admin/courses`, `/admin/students`
+- `/admin/dashboard`, `/admin/reports`, `/admin/courses`, `/admin/scheduling`, `/admin/students`, `/admin/documents`, `/admin/waitlist`, `/admin/transfer-credits`, `/admin/financial-aid`, `/admin/calendar`, `/admin/compliance`, `/admin/data-tools`
+- API gateway routes: `/api/[resource]`, `/api/reports`, `/api/admin/export`, `/api/admin/audit`
 
 ## Notes
 

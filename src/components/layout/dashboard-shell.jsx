@@ -2,7 +2,23 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, LayoutDashboard, BookOpen, BarChart3, Wallet, ClipboardList, GraduationCap, ShieldCheck } from 'lucide-react'
+import {
+  Menu,
+  X,
+  LayoutDashboard,
+  BookOpen,
+  BarChart3,
+  Wallet,
+  ClipboardList,
+  GraduationCap,
+  ShieldCheck,
+  FileText,
+  CalendarDays,
+  Workflow,
+  CreditCard,
+  ShieldAlert,
+  Database,
+} from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn, roleLabel } from '@/lib/utils'
@@ -14,6 +30,9 @@ const navMap = {
     { label: 'Courses', href: '/student/courses', icon: BookOpen },
     { label: 'Grades', href: '/student/grades', icon: BarChart3 },
     { label: 'Finance', href: '/student/finance', icon: Wallet },
+    { label: 'Documents', href: '/student/documents', icon: FileText },
+    { label: 'Planning', href: '/student/planning', icon: Workflow },
+    { label: 'Calendar', href: '/student/calendar', icon: CalendarDays },
   ],
   faculty: [
     { label: 'Dashboard', href: '/faculty/dashboard', icon: LayoutDashboard },
@@ -22,8 +41,17 @@ const navMap = {
   ],
   admin: [
     { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
+    { label: 'Reports', href: '/admin/reports', icon: BarChart3 },
     { label: 'Courses', href: '/admin/courses', icon: BookOpen },
+    { label: 'Smart Scheduling', href: '/admin/scheduling', icon: CalendarDays },
     { label: 'Students', href: '/admin/students', icon: ShieldCheck },
+    { label: 'Documents', href: '/admin/documents', icon: FileText },
+    { label: 'Waitlist', href: '/admin/waitlist', icon: Workflow },
+    { label: 'Transfer Credits', href: '/admin/transfer-credits', icon: GraduationCap },
+    { label: 'Financial Aid', href: '/admin/financial-aid', icon: CreditCard },
+    { label: 'Calendar', href: '/admin/calendar', icon: CalendarDays },
+    { label: 'Compliance', href: '/admin/compliance', icon: ShieldAlert },
+    { label: 'Data Tools', href: '/admin/data-tools', icon: Database },
   ],
 }
 

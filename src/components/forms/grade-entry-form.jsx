@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { ControlledSearchableSelect } from '@/components/ui/controlled-searchable-select'
 import { FormError } from '@/components/ui/form-error'
 import { submitGrade } from '@/lib/actions/grades'
 import { gradeEntrySchema } from '@/lib/validations/grade'
@@ -38,24 +39,26 @@ export function GradeEntryForm({ sections, students }) {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" noValidate>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="form-panel" noValidate>
       <h3 className="font-semibold text-slate-900">Grade Entry</h3>
 
       <div>
         <label htmlFor="grade-section" className="text-sm font-medium text-slate-700">
           Section
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="sectionId"
           id="grade-section"
-          {...form.register('sectionId')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {(sections || []).map((section) => (
-            <option key={section.id} value={section.id}>
-              {section.course_code} · {section.section_code}
-            </option>
-          ))}
-        </select>
+          options={(sections || []).map((section) => ({
+            value: section.id,
+            label: `${section.course_code} · ${section.section_code}`,
+            keywords: `${section.course_code} ${section.section_code}`,
+          }))}
+          placeholder={sections?.length ? 'Select section' : 'No sections found'}
+          searchPlaceholder="Search section or course code"
+          disabled={!sections?.length}
+        />
         <FormError message={form.formState.errors.sectionId?.message} />
       </div>
 
@@ -63,13 +66,19 @@ export function GradeEntryForm({ sections, students }) {
         <label htmlFor="student" className="text-sm font-medium text-slate-700">
           Student
         </label>
-        <select id="student" {...form.register('studentId')} className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
-          {(students || []).map((student) => (
-            <option key={student.id} value={student.id}>
-              {student.first_name} {student.last_name}
-            </option>
-          ))}
-        </select>
+        <ControlledSearchableSelect
+          control={form.control}
+          name="studentId"
+          id="student"
+          options={(students || []).map((student) => ({
+            value: student.id,
+            label: `${student.first_name} ${student.last_name}`.trim(),
+            keywords: `${student.first_name} ${student.last_name} ${student.email || ''}`,
+          }))}
+          placeholder={students?.length ? 'Select student' : 'No students found'}
+          searchPlaceholder="Search student name or email"
+          disabled={!students?.length}
+        />
         <FormError message={form.formState.errors.studentId?.message} />
       </div>
 
@@ -77,17 +86,16 @@ export function GradeEntryForm({ sections, students }) {
         <label htmlFor="letterGrade" className="text-sm font-medium text-slate-700">
           Grade
         </label>
-        <select
+        <ControlledSearchableSelect
+          control={form.control}
+          name="letterGrade"
           id="letterGrade"
-          {...form.register('letterGrade')}
-          className="mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
-        >
-          {['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F'].map((grade) => (
-            <option key={grade} value={grade}>
-              {grade}
-            </option>
-          ))}
-        </select>
+          options={['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F'].map((grade) => ({
+            value: grade,
+            label: grade,
+          }))}
+          searchPlaceholder="Search grade"
+        />
         <FormError message={form.formState.errors.letterGrade?.message} />
       </div>
 
@@ -99,7 +107,7 @@ export function GradeEntryForm({ sections, students }) {
           id="feedback"
           rows={3}
           {...form.register('feedback')}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="field-textarea"
           placeholder="Optional qualitative feedback"
         />
         <FormError message={form.formState.errors.feedback?.message} />
